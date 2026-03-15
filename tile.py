@@ -2,22 +2,32 @@ import constant
 
 guide = {
 	Entities.Grass: {
-		"Tilled": False
+		"tilled": False,
+		"water": False
 		},
 	Entities.Bush: {
-		"Tilled": False
+		"tilled": False,
+		"water": False
 		},
 	Entities.Tree: {
-		"Tilled": False
+		"tilled": False,
+		"water": True
 		},
 	Entities.Carrot: {
-		"Tilled": True
+		"tilled": True,
+		"water": True
 		},
 	Entities.Pumpkin: {
-		"Tilled": True
+		"tilled": True,
+		"water": True
 		},
 	Entities.Sunflower: {
-		"Tilled": True
+		"tilled": True,
+		"water": True
+		},
+	Entities.Cactus: {
+		"tilled": True,
+		"water": False
 		},
 	}
 	
@@ -27,16 +37,15 @@ def pick():
 
 def tilled(required):
 	groundType = get_ground_type()
-	
 	if required == True and groundType != Grounds.Soil:
 		till()
 	
 	elif required == False and groundType == Grounds.Soil:
 		till()
 	
-def water():
-	if get_water() < 0.1:
-		while get_water() != 1 or num_items(Items.Water) != 0:
+def water(required):
+	if required and get_water() < 0.1:
+		while get_water() <= 0.9 and num_items(Items.Water) != 0:
 			use_item(Items.Water)
 		
 def fertilize():
@@ -44,8 +53,9 @@ def fertilize():
 		use_item(Items.Fertilizer)
 	
 def sow(entity):
-	tilled(guide[entity]["Tilled"])
+	tilled(guide[entity]["tilled"])
 	plant(entity)
+	water(guide[entity]["water"])
 
 def pickAndSow(entity):
 	pick()
@@ -53,4 +63,3 @@ def pickAndSow(entity):
 	
 	if constant.ALWAYS_FERZILIZE == True:
 		fertilize()
-

@@ -4,16 +4,8 @@ import go
 import tile
 
 go.toStart()
+clear()
+		
+quick_print(u.formatTime(2634.324234))
 
-def for_all(f):
-	def row():
-		for _ in range(get_world_size()):
-			f()
-			move(East)
-		f()
-	for _ in range(get_world_size()):
-		if not spawn_drone(row):
-			row()
-		move(North)
-
-for_all(harvest)
+	

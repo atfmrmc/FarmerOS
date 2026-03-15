@@ -34,7 +34,7 @@ def toNextTile():
 	global movesLast
 	direction = North
 
-	if movesLast == constant.WORLD_SIZE:
+	if movesLast == get_world_size():
 		move(constant.RIGHT_OF[direction])
 		movesLast = 0
 		
@@ -52,7 +52,7 @@ def createPath():
 	
 	for i in range(2) :
 		for j in range(worldSize - 1) :
-			if u.ifEven(i):
+			if u.isEven(i):
 				moves.append(North)
 			else:
 				moves.append(South)
